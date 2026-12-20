@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ครบ 1 เดือนนะ ปีใหม่ · 21/12/69</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cormorant Garamond, Noto Serif Thai, Prompt -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Serif+Thai:wght@400;500;600;700&family=Prompt:wght@300;400;500&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#faf6ef',
+            creamWarm: '#f1e9db',
+            paper: '#fffdf9',
+            charcoal: '#25282c',
+            inkSoft: '#4f555c',
+            muted: '#7d838a',
+            gold: '#c2a26b',
+            goldLight: '#e4cfa8',
+            goldDark: '#967846',
+            skyTint: '#e3f0f8'
+          },
+          fontFamily: {
+            serifEn: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            serifTh: ['"Noto Serif Thai"', '"Prompt"', 'serif'],
+            sansTh: ['"Prompt"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Calm warm cream-and-charcoal backdrop with subtle pastel sky whisper */
+    body {
+      background:
+        radial-gradient(circle at 18% 15%, rgba(227, 240, 248, 0.72) 0%, transparent 45%),
+        radial-gradient(circle at 85% 82%, rgba(228, 207, 168, 0.32) 0%, transparent 48%),
+        #faf6ef;
+      color: #25282c;
+      font-family: 'Prompt', system-ui, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Ambient floating dust & soft sparkles inspired by the 17s video vibe */
+    #ambientCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Envelope stage */
+    .envelope-wrap {
+      perspective: 1400px;
+      width: 100%;
+      max-width: 390px;
+      margin: 0 auto;
+    }
+    .envelope {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 2.04;
+      cursor: pointer;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .envelope:hover {
+      transform: translateY(-5px);
+    }
+    .env-back {
+      position: absolute;
+      inset: 0;
+      border-radius: 22px;
+      background: linear-gradient(155deg, #efe6d7 0%, #e3d6c1 100%);
+      border: 1px solid rgba(194, 162, 107, 0.36);
+      box-shadow: 0 28px 60px -24px rgba(37, 40, 44, 0.25);
+    }
+    .env-sheet {
+      position: absolute;
+      left: 8%;
+      right: 8%;
+      bottom: 8%;
+      height: 82%;
+      border-radius: 14px;
+      background: #fffdf9;
+      border: 1px solid rgba(194, 162, 107, 0.38);
+      box-shadow: 0 10px 24px -12px rgba(37, 40, 44, 0.14);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.22s;
+    }
+    .env-front {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: 22px;
+      overflow: hidden;
+      z-index: 3;
+      pointer-events: none;
+    }
+    .env-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 58%;
+      transform-origin: top center;
+      z-index: 4;
+      pointer-events: none;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .wax-seal {
+      position: absolute;
+      top: 52%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 5;
+      width: 84px;
+      height: 84px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 32% 28%, #ecd9b5 0%, #c2a26b 60%, #967846 100%);
+      box-shadow:
+        0 12px 26px -8px rgba(150, 120, 70, 0.52),
+        inset 0 2px 4px rgba(255, 252, 245, 0.6),
+        inset 0 -3px 6px rgba(74, 54, 24, 0.34);
+      transition: transform 0.35s ease, opacity 0.35s ease;
+    }
+    .wax-seal::after {
+      content: '';
+      position: absolute;
+      inset: 5px;
+      border-radius: 9999px;
+      border: 1px solid rgba(255, 250, 240, 0.55);
+    }
+
+    .envelope.is-open .env-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+    .envelope.is-open .wax-seal {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.55);
+    }
+    .envelope.is-open .env-sheet {
+      transform: translateY(-62%);
+    }
+
+    /* Screen transitions */
+    #coverView {
+      transition: opacity 0.55s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #coverView.is-leaving {
+      opacity: 0;
+      transform: translateY(-20px) scale(0.98);
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      visibility: hidden;
+    }
+
+    #letterView {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #letterView.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes gentleFade {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .letter-fade {
+      animation: gentleFade 0.55s ease both;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-skyTint selection:text-charcoal relative">
+  <!-- Ambient floating dust & soft sparkles -->
+  <canvas id="ambientCanvas" aria-hidden="true"></canvas>
+
+  <!-- Toast feedback -->
+  <div
+    id="toast"
+    role="status"
+    class="fixed top-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 -translate-y-3 transition-all duration-300 bg-charcoal text-cream text-xs sm:text-sm px-5 py-2.5 rounded-full shadow-xl border border-gold/40 whitespace-nowrap"
+  ></div>
+
+  <main class="relative z-10 min-h-screen flex flex-col justify-center px-4 sm:px-6 py-12">
+    <!-- ==================== 1. WAX-SEALED ENVELOPE COVER ==================== -->
+    <section
+      id="coverView"
+      class="w-full max-w-xl mx-auto text-center flex flex-col items-center justify-center"
+    >
+      <p class="font-serifEn text-xs sm:text-sm font-semibold tracking-[0.28em] uppercase text-goldDark mb-3">
+        21 . 12 . 2569
+      </p>
+      <h1 class="font-serifTh text-2xl sm:text-4xl font-semibold text-charcoal tracking-tight">
+        ถึงปีใหม่ · ครบ 1 เดือนแล้วนะ
+      </h1>
+      <p class="text-xs sm:text-sm text-muted font-light mt-2 mb-10">
+        แตะที่ซองจดหมายเพื่อเปิดอ่านข้อความจากใจ
+      </p>
+
+      <div class="envelope-wrap">
+        <div
+          id="envelope"
+          class="envelope"
+          role="button"
+          tabindex="0"
+          aria-label="เปิดซองจดหมายครบรอบ 1 เดือน 21.12.2569"
+        >
+          <div class="env-back"></div>
+
+          <div class="env-sheet">
+            <span class="font-serifEn text-[11px] tracking-[0.22em] uppercase text-goldDark">
+              21 . 12 . 2569
+            </span>
+            <span class="font-serifTh text-sm font-medium text-charcoal mt-1">
+              สำหรับปีใหม่
+            </span>
+          </div>
+
+          <svg class="env-front" viewBox="0 0 390 264" preserveAspectRatio="none" aria-hidden="true">
+            <polygon points="0,0 195,146 0,264" fill="#f3ebe0" />
+            <polygon points="390,0 195,146 390,264" fill="#eae0d2" />
+            <polygon points="0,264 195,128 390,264" fill="#fcf9f3" />
+            <line x1="0" y1="264" x2="195" y2="128" stroke="rgba(194,162,107,0.38)" stroke-width="1" />
+            <line x1="390" y1="264" x2="195" y2="128" stroke="rgba(194,162,107,0.38)" stroke-width="1" />
+          </svg>
+
+          <svg class="env-flap" viewBox="0 0 390 153" preserveAspectRatio="none" aria-hidden="true">
+            <polygon
+              points="0,0 390,0 195,144"
+              fill="#e9f1f7"
+              stroke="rgba(194,162,107,0.45)"
+              stroke-width="1"
+            />
+          </svg>
+
+          <div class="wax-seal flex flex-col items-center justify-center text-cream select-none">
+            <span class="font-serifEn text-[9px] tracking-[0.2em] uppercase opacity-95">1st M</span>
+            <span class="font-serifEn text-xs font-semibold tracking-[0.08em] leading-tight mt-0.5">21·12</span>
+            <span class="font-serifEn text-[9px] tracking-[0.14em] opacity-90">2569</span>
+          </div>
+        </div>
+      </div>
+
+      <button
+        id="openLetterBtn"
+        type="button"
+        class="mt-10 inline-flex items-center gap-2 px-7 py-3 rounded-full bg-charcoal hover:bg-goldDark text-cream text-xs sm:text-sm font-medium tracking-wide shadow-[0_14px_30px_-12px_rgba(37,40,44,0.45)] transition-colors cursor-pointer"
+      >
+        <span>เปิดจดหมาย</span>
+        <span class="text-goldLight" aria-hidden="true">→</span>
+      </button>
+    </section>
+
+    <!-- ==================== 2. MINIMALIST LETTER CARD ==================== -->
+    <article
+      id="letterView"
+      class="hidden w-full max-w-2xl mx-auto rounded-[32px] bg-paper/95 border border-gold/35 shadow-[0_28px_70px_-32px_rgba(37,40,44,0.24)] px-6 sm:px-12 py-9 sm:py-14"
+    >
+      <!-- Top date & actions -->
+      <header class="flex flex-wrap items-center justify-between gap-3 pb-6 border-b border-gold/20">
+        <div>
+          <p class="font-serifEn text-xs tracking-[0.24em] uppercase text-goldDark font-semibold">
+            21 . 12 . 2569 · 1st Month Anniversary
+          </p>
+          <p class="font-serifTh text-lg sm:text-xl font-semibold text-charcoal mt-0.5">
+            สุขสันต์วันครบรอบ 1 เดือนนะ ปีใหม่
+          </p>
+        </div>
+
+        <button
+          id="sealAgainBtn"
+          type="button"
+          class="px-3.5 py-1.5 rounded-full border border-gold/35 bg-cream hover:bg-creamWarm text-xs text-inkSoft hover:text-charcoal transition-colors cursor-pointer"
+        >
+          ปิดซอง
+        </button>
+      </header>
+
+      <!-- Mode toggle & copy controls -->
+      <div class="flex flex-wrap items-center justify-between gap-2.5 mt-6 mb-7">
+        <div class="inline-flex rounded-full bg-creamWarm/80 p-1 border border-gold/25" role="group" aria-label="เลือกรูปแบบจดหมาย">
+          <button
+            id="modeLongBtn"
+            type="button"
+            aria-pressed="true"
+            class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-charcoal text-cream transition-colors cursor-pointer"
+          >
+            ฉบับยาว
+          </button>
+          <button
+            id="modeShortBtn"
+            type="button"
+            aria-pressed="false"
+            class="px-3.5 py-1.5 rounded-full text-xs font-medium text-inkSoft hover:text-charcoal transition-colors cursor-pointer"
+          >
+            ฉบับสั้นลง
+          </button>
+        </div>
+
+        <button
+          id="copyBtn"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-skyTint/75 hover:bg-skyTint border border-gold/30 text-xs font-medium text-charcoal transition-colors cursor-pointer"
+        >
+          <span>คัดลอกข้อความ</span>
+        </button>
+      </div>
+
+      <!-- Letter body -->
+      <section id="letterContent" class="letter-fade space-y-5 font-sansTh text-sm sm:text-[15.5px] leading-[2] text-charcoal/90 font-light">
+        <!-- Populated by JS -->
+      </section>
+
+      <!-- Sign-off -->
+      <footer class="mt-9 pt-6 border-t border-gold/20 flex items-end justify-between gap-4">
+        <div>
+          <p class="font-serifTh text-sm text-inkSoft">ด้วยรักและห่วงใยเสมอ</p>
+          <p class="font-serifEn text-xs tracking-[0.2em] uppercase text-goldDark mt-1">
+            21 / 12 / 69 · For Pimai
+          </p>
+        </div>
+        <span class="w-2 h-2 rounded-full bg-gold/70 mb-1" aria-hidden="true"></span>
+      </footer>
+    </article>
+  </main>
+
+  <script>
+    const LETTERS = {
+      long: [
+        'ถึงปีใหม่,',
+        'เผลอแป๊บเดียวก็ครบ 1 เดือนแล้วนะ สำหรับวันที่เราเริ่มต้นกันในวันครบรอบ 21/12/69 (21 ธันวาคม 2569) ถึงเวลาหนึ่งเดือนอาจจะดูไม่นานถ้าเทียบกับเรื่องราวทั้งหมดในชีวิต แต่สำหรับเรา ทุกวันที่ผ่านมาตั้งแต่มีเธออยู่ข้างๆ มันชัดเจนและมีความหมายมากจริงๆ',
+        'ขอบคุณที่เข้ามาเป็นความสบายใจเล็กๆ ในวันที่เหนื่อย ขอบคุณที่รับฟังกันในวันที่ไม่อยากพูดอะไร และขอบคุณที่ยังจับมือกันอยู่ตรงนี้แม้ในวันที่อารมณ์ไม่นิ่งหรือมีเรื่องให้ต้องปรับตัวเข้าหากันบ้าง',
+        'ถ้ามีบางครั้งที่เราเผลอทำให้ไม่พอใจ ทำให้เสียใจ หรือทำให้ต้องน้อยใจโดยไม่ได้ตั้งใจ เราขอโทษจากใจจริงๆ นะ ไม่อยากให้เรื่องเล็กๆ มาทำให้ความรู้สึกดีๆ ของเราลดลงเลย อยากเรียนรู้ที่จะเข้าใจเธอให้มากขึ้นในทุกๆ วัน',
+        'ขอให้เดือนต่อๆ ไปและปีใหม่ที่กำลังจะมาถึง เป็นช่วงเวลาที่ใจดีกับเราทั้งคู่ ขอให้ปีใหม่มีแต่รอยยิ้มที่สบายใจ มีสุขภาพที่แข็งแรง และไม่ว่าจะต้องเจอกับวันแบบไหน ก็ยังมีเราที่คอยอยู่ข้างๆ เสมอ ไม่ต้องเก่งตลอดเวลาก็ได้นะ แค่อยู่ด้วยกันแบบนี้ไปเรื่อยๆ ก็พอแล้ว',
+        'สุขสันต์วันครบรอบ 1 เดือนนะ ปีใหม่ ดีใจที่มีเธอในชีวิตจริงๆ'
+      ],
+      short: [
+        'ถึงปีใหม่,',
+        'ครบ 1 เดือนแล้วนะ (21/12/69) ขอบคุณที่เข้ามาเป็นความสบายใจในทุกวัน ขอโทษถ้าบางครั้งทำให้ไม่พอใจหรือน้อยใจนะ ขอให้ปีใหม่นี้ใจดีกับเราทั้งคู่ และขอให้อยู่ด้วยกันยิ้มแบบนี้ไปนานๆ เลยนะ'
+      ]
+    };
+
+    let currentMode = 'long';
+
+    function showToast(message) {
+      const el = document.getElementById('toast');
+      el.textContent = message;
+      el.classList.remove('opacity-0', '-translate-y-3');
+      el.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => {
+        el.classList.remove('opacity-100', 'translate-y-0');
+        el.classList.add('opacity-0', '-translate-y-3');
+      }, 2400);
+    }
+
+    function renderLetter(mode) {
+      currentMode = mode;
+      const container = document.getElementById('letterContent');
+      const paragraphs = LETTERS[mode] || LETTERS.long;
+
+      container.classList.remove('letter-fade');
+      void container.offsetWidth;
+      container.classList.add('letter-fade');
+
+      container.innerHTML = paragraphs
+        .map((text, idx) => {
+          const isSalutation = idx === 0;
+          return `<p class="${isSalutation ? 'font-serifTh text-base sm:text-lg font-medium text-charcoal' : ''}">${text}</p>`;
+        })
+        .join('');
+
+      const longBtn = document.getElementById('modeLongBtn');
+      const shortBtn = document.getElementById('modeShortBtn');
+      const isLong = mode === 'long';
+
+      longBtn.setAttribute('aria-pressed', String(isLong));
+      shortBtn.setAttribute('aria-pressed', String(!isLong));
+
+      longBtn.className = isLong
+        ? 'px-3.5 py-1.5 rounded-full text-xs font-medium bg-charcoal text-cream transition-colors cursor-pointer'
+        : 'px-3.5 py-1.5 rounded-full text-xs font-medium text-inkSoft hover:text-charcoal transition-colors cursor-pointer';
+
+      shortBtn.className = !isLong
+        ? 'px-3.5 py-1.5 rounded-full text-xs font-medium bg-charcoal text-cream transition-colors cursor-pointer'
+        : 'px-3.5 py-1.5 rounded-full text-xs font-medium text-inkSoft hover:text-charcoal transition-colors cursor-pointer';
+    }
+
+    function openEnvelope() {
+      const env = document.getElementById('envelope');
+      const cover = document.getElementById('coverView');
+      const letter = document.getElementById('letterView');
+
+      env.classList.add('is-open');
+      setTimeout(() => {
+        cover.classList.add('is-leaving');
+        letter.classList.remove('hidden');
+        requestAnimationFrame(() => letter.classList.add('is-visible'));
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }, 720);
+    }
+
+    function closeEnvelope() {
+      const env = document.getElementById('envelope');
+      const cover = document.getElementById('coverView');
+      const letter = document.getElementById('letterView');
+
+      letter.classList.remove('is-visible');
+      setTimeout(() => {
+        letter.classList.add('hidden');
+        env.classList.remove('is-open');
+        cover.classList.remove('is-leaving');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }, 360);
+    }
+
+    function copyCurrentLetter() {
+      const paragraphs = LETTERS[currentMode] || LETTERS.long;
+      const text = `สุขสันต์วันครบรอบ 1 เดือนนะ ปีใหม่ (21/12/69)\n\n${paragraphs.join('\n\n')}`;
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('คัดลอกข้อความแล้ว');
+      } catch {
+        showToast('ไม่สามารถคัดลอกได้ในเบราว์เซอร์นี้');
+      }
+      document.body.removeChild(ta);
+    }
+
+    /* Soft floating dust & sparkles */
+    function initAmbientMotion() {
+      const canvas = document.getElementById('ambientCanvas');
+      const ctx = canvas.getContext('2d');
+      let w = 0;
+      let h = 0;
+
+      function resize() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      const specks = Array.from({ length: 34 }, (_, i) => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 2 + 0.7,
+        vx: (Math.random() - 0.5) * 0.2,
+        vy: -(Math.random() * 0.28 + 0.1),
+        phase: Math.random() * Math.PI * 2,
+        color: i % 3 === 0 ? 'rgba(138, 178, 206, 0.55)' : 'rgba(194, 162, 107, 0.55)'
+      }));
+
+      function tick() {
+        ctx.clearRect(0, 0, w, h);
+        for (const s of specks) {
+          s.x += s.vx;
+          s.y += s.vy;
+          s.phase += 0.018;
+          if (s.y < -12) { s.y = h + 12; s.x = Math.random() * w; }
+          if (s.x < -12) s.x = w + 12;
+          if (s.x > w + 12) s.x = -12;
+          ctx.globalAlpha = 0.25 + 0.45 * (0.5 + 0.5 * Math.sin(s.phase));
+          ctx.fillStyle = s.color;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        requestAnimationFrame(tick);
+      }
+      tick();
+    }
+
+    // Bindings
+    document.getElementById('envelope').addEventListener('click', openEnvelope);
+    document.getElementById('envelope').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openEnvelope();
+      }
+    });
+    document.getElementById('openLetterBtn').addEventListener('click', openEnvelope);
+    document.getElementById('sealAgainBtn').addEventListener('click', closeEnvelope);
+    document.getElementById('modeLongBtn').addEventListener('click', () => renderLetter('long'));
+    document.getElementById('modeShortBtn').addEventListener('click', () => renderLetter('short'));
+    document.getElementById('copyBtn').addEventListener('click', copyCurrentLetter);
+
+    window.addEventListener('load', () => {
+      initAmbientMotion();
+      renderLetter('long');
+    });
+  </script>
+</body>
+</html>
